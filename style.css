@@ -1,0 +1,412 @@
+:root {
+  --bg: #000000;
+  --fg: #ffffff;
+  --card: rgba(0,0,0,0.6);
+  --accent: #60a5fa;
+  --header-height: 56px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100vh;
+  margin: 0;
+  font-family: 'Amiri Quran', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, serif;
+  background: var(--bg) url('backgroundpic.jpg') center/cover fixed no-repeat;
+  color: var(--fg);
+}
+
+/* ensure body content sits below the fixed header */
+body {
+  padding-top: calc(var(--header-height) + 8px);
+  margin: 0;
+  overflow: hidden; /* prevent scrolling */
+}
+
+.container {
+  max-width: 860px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+/* Map layout */
+.map-wrapper {
+  display: flex;
+  gap: 1rem;
+  max-width: 1400px;
+  height: calc(100vh - var(--header-height) - 80px); /* leave room for footer */
+  margin: 1.25rem auto;
+  padding: 0 1rem;
+}
+
+#map {
+  flex: 1 1 0;
+  height: 100%;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.info-panel {
+  width: 380px;
+  background: var(--card);
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  overflow: auto;
+  position: relative;
+}
+
+.panel-stack {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 380px;
+}
+
+.panel-stack .info-panel {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+/* Panel typography: headline keeps Amiri Quran, body uses Helvetica for clarity */
+.info-panel .info-title, .info-panel h3 {
+  font-family: 'Amiri Quran', serif;
+}
+.info-panel .info-content, .info-panel .info-meta, .info-panel .info-description, .info-panel .info-timeline, .info-panel .timeline-text {
+  font-family: Helvetica, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+/* Improve legibility: increase line-height and spacing */
+.info-panel .info-content, .info-panel .info-description, .info-panel .info-meta {
+  line-height: 1.45;
+}
+.info-panel .timeline-list li {
+  margin-bottom: 0.75rem;
+}
+.info-panel .timeline-text {
+  line-height: 1.4;
+}
+
+/* Popups: increase spacing inside popup content */
+.leaflet-popup-content {
+  line-height: 1.35;
+}
+.leaflet-popup-content .popup-caption {
+  line-height: 1.2;
+  font-size: 0.78rem;
+}
+
+.close-panel {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  border: 0;
+  background: transparent;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.info-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: 0.5rem 0 1rem;
+}
+
+.info-gallery img {
+  width: 100%;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.info-timeline {
+  margin-top: 0.75rem;
+}
+.timeline-card {
+  padding: 0.75rem;
+}
+.timeline-card h4 {
+  font-family: 'Amiri Quran', serif;
+  font-size: 1.05rem;
+  margin: 0 0 0.5rem 0;
+  font-weight: 900;
+}
+.timeline-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.25rem 0 0 0;
+}
+.timeline-list li {
+  margin-bottom: 0.5rem;
+}
+.timeline-when {
+  display: block;
+  color: var(--accent);
+  font-weight: 700;
+}
+.timeline-text {
+  margin-top: 0.25rem;
+  color: rgba(255,255,255,0.9);
+  font-size: 0.9rem;
+}
+
+/* Timeline source link: brighter purple for readability */
+.timeline-source a {
+  color: #a78bfa; /* brighter purple */
+  text-decoration: underline;
+}
+.timeline-source a:hover {
+  color: #c4b5fd;
+}
+
+/* Ensure inline source links in the panel (used for Matildaville) match the timeline source purple */
+.info-source a {
+  color: #a78bfa;
+  text-decoration: underline;
+}
+.info-source a:hover {
+  color: #c4b5fd;
+}
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+  padding: 0 1.25rem;
+  background: transparent;
+}
+
+.lead {
+  color: rgba(255,255,255,0.85);
+  margin-left: 1rem;
+  font-size: 0.95rem;
+}
+
+/* Header title now uses Amiri Quran (via Adobe kit link) */
+.site-header h1 {
+  font-family: 'Amiri Quran', 'Times New Roman', serif;
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.site-header h1 {
+  cursor: pointer;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: white;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  border: 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.site-footer {
+  text-align: center;
+  padding: 1rem 0;
+  color: rgba(255,255,255,0.8);
+}
+
+.theme-dark {
+  --bg: #0b1020;
+  --fg: #e6eef8;
+  --card: #0f1724;
+  --accent: #60a5fa;
+}
+
+.card {
+  background: var(--card);
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.02);
+}
+
+.panel-top-image {
+  width: 100%;
+  height: var(--header-height);
+  overflow: hidden;
+  margin: -1rem -1rem 0 -1rem; /* extend to panel edges */
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+
+.panel-top-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* header right logo and layout */
+.site-header .header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.header-right img#headerLogo {
+  height: calc(var(--header-height) - 12px);
+  width: auto;
+  display: block;
+  margin-top: 4px; /* nudge logo down to align with title */
+}
+
+/* make info panel match map height */
+/* info-panel height is controlled by its container (.map-wrapper) and set to 100% */
+
+/* popup gallery styles inside Leaflet popups */
+.leaflet-popup-content .popup-group-title {
+  font-weight: 600;
+  margin-top: 6px;
+  font-size: 0.9rem;
+}
+
+.leaflet-popup-content .popup-row {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.leaflet-popup-content .popup-thumb {
+  width: 90px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+/* HTML-popup grid layout */
+.leaflet-popup-content .popup-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.leaflet-popup-content .popup-grid .popup-thumb {
+  width: 100%;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.leaflet-popup-content .popup-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.leaflet-popup-content .popup-caption {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.9);
+  margin-top: 4px;
+  text-align: center;
+  line-height: 1.1;
+  word-break: break-word;
+}
+
+/* Lightbox styles */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  display: none; /* toggled via JS */
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.85);
+  z-index: 9999;
+}
+.lightbox[aria-hidden="false"] {
+  display: flex;
+}
+.lightbox-viewport {
+  max-width: 90vw;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.lightbox img {
+  max-width: 100%;
+  max-height: 70vh;
+  border-radius: 6px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+}
+.lightbox-caption {
+  margin-top: 0.5rem;
+  color: rgba(255,255,255,0.9);
+  font-size: 0.95rem;
+  text-align: center;
+}
+.lightbox-close, .lightbox-prev, .lightbox-next {
+  position: absolute;
+  background: transparent;
+  border: 0;
+  color: #fff;
+  font-size: 2.25rem;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+}
+.lightbox-close { top: 12px; right: 16px; }
+.lightbox-prev { left: 12px; }
+.lightbox-next { right: 12px; }
+.lightbox-prev, .lightbox-next { top: 50%; transform: translateY(-50%); }
+
+.popup-thumb-link { display: block; }
+
+/* Satellite toggle control */
+.map-toggle-btn {
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  border: 0;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.map-toggle-btn:hover { background: rgba(0,0,0,0.8); }
+
+/* Map search input (top-right) */
+.map-search-input {
+  background: rgba(0,0,0,0.7);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 8px 10px;
+  border-radius: 8px;
+  width: 220px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+  z-index: 1000;
+}
+.map-search-input::placeholder { color: rgba(255,255,255,0.6); }
+
+/* Search suggestions dropdown */
+.map-search-suggestions {
+  margin: 6px 0 0 0;
+  padding: 6px 0;
+  list-style: none;
+  background: rgba(0,0,0,0.85);
+  border-radius: 8px;
+  max-height: 240px;
+  overflow: auto;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.6);
+}
+.map-search-item {
+  padding: 8px 10px;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+}
+.map-search-item + .map-search-item { border-top: 1px solid rgba(255,255,255,0.04); }
+.map-search-item:hover, .map-search-item.active {
+  background: linear-gradient(90deg, rgba(167,139,250,0.12), rgba(167,139,250,0.06));
+  color: #a78bfa;
+}

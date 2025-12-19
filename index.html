@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Explore Lost Virginia</title>
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="icon" href="/above.png" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Adobe Fonts kit CSS -->
+  <link rel="stylesheet" href="https://use.typekit.net/hjj7tat.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <h1 id="siteTitle">Explore Lost Virginia</h1>
+      <p class="lead">Discover forgotten places and stories across Virginia</p>
+    </div>
+    <div class="header-right">
+  <img id="headerLogo" src="above.png" alt="logo" />
+    </div>
+  </header>
+
+  <main class="container"></main>
+
+  <!-- Map area -->
+  <section class="map-wrapper">
+    <div id="map"></div>
+    <div class="panel-stack">
+      <aside id="infoPanel" class="info-panel" aria-hidden="true">
+        <button id="closePanel" class="close-panel" aria-label="Close panel">×</button>
+        <div class="info-content">
+          <h3 class="info-title">Ghost town</h3>
+          <p class="info-meta">Location / date / brief</p>
+          <div class="info-gallery">
+            <!-- Images will be inserted here -->
+          </div>
+          <div class="info-description">
+            <p>Details about the ghost towns will appear here. Click the spots in the map!</p>
+          </div>
+          <div class="info-timeline">
+            <!-- Historical timeline inserted here -->
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <small>© Explore Lost Virginia</small>
+  </footer>
+
+  <script src="script.js"></script>
+  <!-- Lightbox modal -->
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button class="lightbox-close" aria-label="Close">×</button>
+    <button class="lightbox-prev" aria-label="Previous">‹</button>
+    <div class="lightbox-viewport">
+      <img id="lightboxImage" src="" alt="" />
+      <div id="lightboxCaption" class="lightbox-caption"></div>
+    </div>
+    <button class="lightbox-next" aria-label="Next">›</button>
+  </div>
+</body>
+
+</html>
